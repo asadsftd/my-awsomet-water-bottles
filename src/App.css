@@ -8,3 +8,12 @@ button{
   cursor: pointer;
   padding: 10px;
 }
+.imgs{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+.im{
+  width: 100px;
+  border-radius: 10px;
+}

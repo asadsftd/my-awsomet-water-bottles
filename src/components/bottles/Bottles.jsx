@@ -2,6 +2,7 @@ import React, { use, useEffect, useState } from 'react';
 import Bottle from '../bottle/Bottle';
 import './Bottles.css'
 import { addItemToLocalStorage, getCartFromLocalStorage } from '../../utility/LocalStorage';
+import Cart from '../Cart';
 
 
 const Bottles = ({bottlesPromise}) => {
@@ -33,8 +34,7 @@ const Bottles = ({bottlesPromise}) => {
             <div>
                 <h1>Total Bottles : {bottles.length}</h1>
                 <h3>Add The Bottles : {buy.length}</h3>
-               
-                
+                <Cart buy={buy}></Cart>  
             </div>
             <div className='bottles'>
                 {
