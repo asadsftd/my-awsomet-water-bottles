@@ -1,6 +1,7 @@
 
-
+import { Suspense } from 'react';
 import './App.css'
+import Bottles from './components/bottles/Bottles';
 
 
 
@@ -17,7 +18,10 @@ function App() {
 
   return (
     <>
-  
+    <Suspense fallback={<h2>Loading,,,</h2>}>
+<Bottles bottlesPromise={bottlesPromise}></Bottles>
+    </Suspense>
+ 
     </>
   )
 }
