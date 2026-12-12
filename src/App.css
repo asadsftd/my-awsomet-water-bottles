@@ -1,0 +1,10 @@
+body{
+  width: 90%;
+  margin: 0px auto;
+}
+button{
+  font-size: 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 10px;
+}
