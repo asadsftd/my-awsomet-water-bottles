@@ -1,13 +1,14 @@
 import React from 'react';
 
-const Cart = ({buy}) => {
+const Cart = ({buy, handleCart}) => {
     return (
         <div>
             <div className='imgs'>
         {
-            buy.map(bottle=><div>
+            buy.map(bottle=><div key={bottle.id}>
+                
                 <img className='im' src={bottle.img} alt="" />
-                <button>X</button>
+                <button onClick={()=>handleCart(bottle.id)}>X</button>
             </div>)
         }
             </div>
