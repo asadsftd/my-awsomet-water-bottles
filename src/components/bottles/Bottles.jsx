@@ -1,6 +1,7 @@
-import React, { use, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import Bottle from '../bottle/Bottle';
 import './Bottles.css'
+import { addItemToLocalStorage, getCartFromLocalStorage } from '../../utility/LocalStorage';
 const Bottles = ({bottlesPromise}) => {
     const bottles = use(bottlesPromise);
     console.log(bottles);
@@ -9,7 +10,22 @@ const Bottles = ({bottlesPromise}) => {
         console.log("Added the more bottles", bottle);
         const newBottle = [...buy, bottle];
         setBuy(newBottle);
+        addItemToLocalStorage(bottle.id);
     }
+
+    useEffect(()=>{
+        const storedCartIds = getCartFromLocalStorage();
+        console.log("StoredCard", bottles);
+        const storedCart = [];
+        for(const id of storedCartIds){
+            const cartBottle = bottles.find(bottle=>bottle.id===id);
+            if(cartBottle){
+                storedCart.push(cartBottle);
+            }
+        }
+        console.log("Stored Cards", storedCart);
+        setBuy(storedCart);
+    }, [bottles]);
     return (
         <div>
             <div>
