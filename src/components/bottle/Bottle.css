@@ -1,0 +1,12 @@
+.bottle{
+    border: 2px solid tan;
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    height: 720px;
+}
+.img{
+    width: 100%;
+    border-radius: 20px;
+    border: 2px solid beige;
+}
